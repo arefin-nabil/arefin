@@ -8,9 +8,71 @@ document.addEventListener('DOMContentLoaded', () => {
     initTheme();
     initScrollProgressBar();
     initBackgroundParticles();
+    initCustomCursor();
+    initCardSpotlightHover();
     initScrollReveal();
     initGitHubProjects();
 });
+
+function initCustomCursor() {
+    if (window.innerWidth <= 768 || window.matchMedia('(prefers-reduced-motion: reduce)').matches) {
+        return;
+    }
+    const cursor = document.getElementById('customCursor');
+    const follower = document.getElementById('cursorFollower');
+    if (!cursor || !follower) return;
+
+    let mouseX = 0, mouseY = 0;
+    let posX = 0, posY = 0;
+    let scale = 1;
+    let borderColor = 'var(--primary)';
+    let bgColor = 'transparent';
+
+    window.addEventListener('mousemove', (e) => {
+        mouseX = e.clientX;
+        mouseY = e.clientY;
+        cursor.style.transform = `translate3d(${mouseX}px, ${mouseY}px, 0) translate(-50%, -50%)`;
+    });
+
+    function renderFollower() {
+        posX += (mouseX - posX) * 0.16;
+        posY += (mouseY - posY) * 0.16;
+        follower.style.transform = `translate3d(${posX}px, ${posY}px, 0) translate(-50%, -50%) scale(${scale})`;
+        follower.style.borderColor = borderColor;
+        follower.style.backgroundColor = bgColor;
+        requestAnimationFrame(renderFollower);
+    }
+    renderFollower();
+
+    document.addEventListener('mouseover', (e) => {
+        if (e.target.closest('a, button, .glass-card, input, select, textarea')) {
+            scale = 1.6;
+            borderColor = 'var(--secondary)';
+            bgColor = 'rgba(6, 182, 212, 0.12)';
+        }
+    });
+
+    document.addEventListener('mouseout', (e) => {
+        const hoverable = e.target.closest('a, button, .glass-card, input, select, textarea');
+        const leavingTo = e.relatedTarget ? e.relatedTarget.closest('a, button, .glass-card, input, select, textarea') : null;
+        if (hoverable && hoverable !== leavingTo) {
+            scale = 1;
+            borderColor = 'var(--primary)';
+            bgColor = 'transparent';
+        }
+    });
+}
+
+function initCardSpotlightHover() {
+    if (window.matchMedia('(prefers-reduced-motion: reduce)').matches) return;
+    document.querySelectorAll('.glass-card').forEach(card => {
+        card.addEventListener('mousemove', (e) => {
+            const rect = card.getBoundingClientRect();
+            card.style.setProperty('--mouse-x', `${e.clientX - rect.left}px`);
+            card.style.setProperty('--mouse-y', `${e.clientY - rect.top}px`);
+        });
+    });
+}
 
 function initScrollReveal() {
     const reveals = document.querySelectorAll('.reveal-up, .reveal-left, .reveal-right, .reveal-grid');

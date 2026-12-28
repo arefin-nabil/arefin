@@ -59,7 +59,7 @@
                 </div>
                 <div class="brand-info">
                     <span class="brand-name">Nurul Arefin Nabil</span>
-                    <span class="brand-subtitle"><span class="brand-subtitle-dot"></span> Software Engineer (Java & Android)</span>
+                    <span class="brand-subtitle"><span class="brand-subtitle-dot"></span> Android (Java) & Flutter Developer</span>
                 </div>
             </a>
 
@@ -173,8 +173,8 @@
                         <span class="impact-label">Published on Google Play Store</span>
                     </div>
                     <div class="glass-card impact-card">
-                        <span class="impact-value">Java / OOP</span>
-                        <span class="impact-label">Native Android & DSA Foundation</span>
+                        <span class="impact-value">Java & Flutter</span>
+                        <span class="impact-label">Native Android & Cross-Platform Apps</span>
                     </div>
                     <div class="glass-card impact-card">
                         <span class="impact-value emerald">IUPC 2025</span>
@@ -418,50 +418,88 @@
                 <p class="section-subtitle">Real-world Android & Flutter applications live on Google Play Store.</p>
             </div>
 
-            <div class="swe-projects-grid">
-                <!-- Project 1 -->
-                <div class="glass-card swe-project-card">
+            <div class="bento-projects-layout">
+                <!-- Flagship Project 1 (Bento Full-Width with App Logo & Module Preview) -->
+                <div class="glass-card bento-flagship">
                     <div>
-                        <div class="project-badge-row">
-                            <span class="status-chip grant"><i class="fa-solid fa-award"></i> BDT 5 Lakh Grant</span>
-                            <span class="status-chip live"><i class="fa-brands fa-google-play"></i> Live on Play Store</span>
+                        <div class="app-identity-row">
+                            <img src="applogo.png" alt="Snake & Wildlife Rescue BD App Logo" class="app-icon-img">
+                            <div>
+                                <div style="display: flex; flex-wrap: wrap; gap: 0.45rem; margin-bottom: 0.35rem;">
+                                    <span class="status-chip grant"><i class="fa-solid fa-award"></i> BDT 5 Lakh ICT Grant</span>
+                                    <span class="status-chip live"><i class="fa-brands fa-google-play"></i> Live on Play Store</span>
+                                </div>
+                                <h3 style="font-size: 1.45rem; font-weight: 800; margin: 0;">Snake & Wildlife Rescue BD</h3>
+                                <span class="app-pkg-id">bd.snake.app · Solo-Built in Flutter & Dart</span>
+                            </div>
                         </div>
-                        <h3 style="font-size: 1.3rem; font-weight: 700; margin-bottom: 0.5rem;">Snake & Wildlife Rescue BD</h3>
-                        <p style="font-size: 0.92rem; color: var(--text-muted); line-height: 1.65;">
-                            Bangladesh-wide snakebite-prevention and wildlife-rescue coordination app with community feed, quiz, authentication, and emergency features. Solo-built end to end.
+                        <p style="font-size: 0.94rem; color: var(--text-muted); line-height: 1.65; margin-bottom: 1rem;">
+                            Nationwide snakebite-prevention and wildlife-rescue coordination app. Built solo end-to-end including UI, Firebase Auth/Firestore, Cloudflare edge layer, and custom security rules.
                         </p>
-                        <div class="tech-pill-list">
+                        <div class="tech-pill-list" style="margin-bottom: 1.25rem;">
                             <span class="tech-pill">Flutter</span>
                             <span class="tech-pill">Dart</span>
                             <span class="tech-pill">Firebase</span>
                             <span class="tech-pill">Cloudflare</span>
                         </div>
+                        <div class="project-actions-row" style="border-top: none; padding-top: 0;">
+                            <a href="https://play.google.com/store/apps/details?id=bd.snake.app" target="_blank" rel="noopener" class="btn-sm primary">
+                                <i class="fa-brands fa-google-play"></i> Google Play
+                            </a>
+                            <a href="http://snakerescuebd.com/" target="_blank" rel="noopener" class="btn-sm">
+                                <i class="fa-solid fa-globe"></i> snakerescuebd.com
+                            </a>
+                            <a href="grant.html" class="btn-sm emerald">
+                                <i class="fa-solid fa-award"></i> Grant Case Study
+                            </a>
+                            <button type="button" class="btn-sm" data-project-modal="snake_flutter">
+                                <i class="fa-solid fa-circle-info"></i> Specs
+                            </button>
+                        </div>
                     </div>
-                    <div class="project-actions-row">
-                        <a href="https://play.google.com/store/apps/details?id=bd.snake.app" target="_blank" rel="noopener" class="btn-sm primary">
-                            <i class="fa-brands fa-google-play"></i> Play Store
-                        </a>
-                        <a href="http://snakerescuebd.com/" target="_blank" rel="noopener" class="btn-sm">
-                            <i class="fa-solid fa-globe"></i> Website
-                        </a>
-                        <a href="grant.html" class="btn-sm emerald">
-                            <i class="fa-solid fa-award"></i> Grant Story
-                        </a>
-                        <button type="button" class="btn-sm" data-project-modal="snake_flutter">
-                            <i class="fa-solid fa-circle-info"></i> Details
-                        </button>
+
+                    <div class="device-preview-frame">
+                        <div style="display: flex; justify-content: space-between; align-items: center; font-size: 0.78rem; color: var(--text-sub); padding: 0 0.25rem;">
+                            <span><i class="fa-solid fa-mobile-screen"></i> Core App Modules</span>
+                            <span style="color: #34d399; font-weight: 700;">Production Live</span>
+                        </div>
+                        <div class="device-screen-item">
+                            <i class="fa-solid fa-truck-medical" style="color: #ef4444; font-size: 1.1rem;"></i>
+                            <div>
+                                <strong style="font-size: 0.88rem; display: block;">Emergency Rescuer & Antivenom Directory</strong>
+                                <span style="font-size: 0.78rem; color: var(--text-muted);">District-wise verified rescuers & hospitals</span>
+                            </div>
+                        </div>
+                        <div class="device-screen-item">
+                            <i class="fa-solid fa-magnifying-glass" style="color: #10b981; font-size: 1.1rem;"></i>
+                            <div>
+                                <strong style="font-size: 0.88rem; display: block;">Species Identification & Awareness Quiz</strong>
+                                <span style="font-size: 0.78rem; color: var(--text-muted);">Venomous vs. non-venomous field guide</span>
+                            </div>
+                        </div>
+                        <div class="device-screen-item">
+                            <i class="fa-solid fa-users" style="color: #38bdf8; font-size: 1.1rem;"></i>
+                            <div>
+                                <strong style="font-size: 0.88rem; display: block;">Community Feed & Auth Security</strong>
+                                <span style="font-size: 0.78rem; color: var(--text-muted);">Firebase Auth, Firestore & Cloudflare rules</span>
+                            </div>
+                        </div>
                     </div>
                 </div>
 
-                <!-- Project 2: Native Java Android (Highlighted for Java SDE roles) -->
+                <!-- Project 2: Native Java Android -->
                 <div class="glass-card swe-project-card">
                     <div>
-                        <div class="project-badge-row">
-                            <span class="status-chip java"><i class="fa-brands fa-java"></i> Native Android (Java)</span>
+                        <div class="app-identity-row">
+                            <div class="app-icon-badge java-app"><i class="fa-brands fa-java"></i></div>
+                            <div>
+                                <span class="status-chip java" style="margin-bottom: 0.25rem;"><i class="fa-brands fa-android"></i> Native Android (Java)</span>
+                                <h3 style="font-size: 1.25rem; font-weight: 700; margin: 0;">Snakes of Bangladesh</h3>
+                                <span class="app-pkg-id">github.com/arefin-nabil/Snakes-of-Bangladesh</span>
+                            </div>
                         </div>
-                        <h3 style="font-size: 1.3rem; font-weight: 700; margin-bottom: 0.5rem;">Snakes of Bangladesh</h3>
                         <p style="font-size: 0.92rem; color: var(--text-muted); line-height: 1.65;">
-                            Native Android app built with Java and originally published on Google Play (currently unlisted; superseded by the Flutter rebuild): snake identification, rescuer, and hospital directory.
+                            Native Android app built with Java and OOP, originally published on Google Play (now superseded by the Flutter rebuild): snake identification, rescuer, and hospital directory.
                         </p>
                         <div class="tech-pill-list">
                             <span class="tech-pill">Java</span>
@@ -479,15 +517,19 @@
                     </div>
                 </div>
 
-                <!-- Project 3: BUYNTAKE -->
+                <!-- Project 3: BUYNTAKE (Flutter Dual Apps) -->
                 <div class="glass-card swe-project-card">
                     <div>
-                        <div class="project-badge-row">
-                            <span class="status-chip live"><i class="fa-brands fa-google-play"></i> 2 Apps on Play Store</span>
+                        <div class="app-identity-row">
+                            <div class="app-icon-badge buyntake-app"><i class="fa-solid fa-bag-shopping"></i></div>
+                            <div>
+                                <span class="status-chip live" style="margin-bottom: 0.25rem;"><i class="fa-brands fa-google-play"></i> 2 Apps on Play Store</span>
+                                <h3 style="font-size: 1.25rem; font-weight: 700; margin: 0;">BUYNTAKE E-Commerce Apps</h3>
+                                <span class="app-pkg-id">com.buyntake.app · com.buyntake.business</span>
+                            </div>
                         </div>
-                        <h3 style="font-size: 1.3rem; font-weight: 700; margin-bottom: 0.5rem;">BUYNTAKE E-Commerce Apps</h3>
                         <p style="font-size: 0.92rem; color: var(--text-muted); line-height: 1.65;">
-                            Two published apps on Google Play (initial release live; feature updates in progress prior to full market launch): one for shops/distributors and one for customers.
+                            Two Flutter apps published on Google Play (initial release live; feature updates in progress prior to full market launch): one for shops/distributors and one for customers.
                         </p>
                         <div class="tech-pill-list">
                             <span class="tech-pill">Flutter</span>
