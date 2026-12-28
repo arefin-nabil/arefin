@@ -1,121 +1,82 @@
 <!DOCTYPE html>
-<html lang="bn" data-theme="dark">
+<html lang="en" data-theme="dark">
 
 <head>
     <script>
-        // Apply saved theme immediately to prevent flashing on page load
-        (function() {
+        (function () {
             var savedTheme = localStorage.getItem('nabil_portfolio_theme') || 'dark';
             document.documentElement.setAttribute('data-theme', savedTheme);
         })();
     </script>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Software & Mobile Apps Portfolio — Nurul Arefin Nabil</title>
+    <title>Projects & Play Store Apps — Nurul Arefin Nabil</title>
     <meta name="description"
-        content="Live Play Store Android Apps, Upcoming Software Projects, and GitHub Repositories developed by Nurul Arefin Nabil (B.Sc in CSE).">
+        content="Production Android, Flutter, and Web projects by Nurul Arefin Nabil — including Snake & Wildlife Rescue BD (BDT 5 Lakh ICT Grant), BUYNTAKE E-Commerce Apps, and Snakes of Bangladesh (Java).">
 
-    <!-- Google Fonts -->
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-    <link
-        href="https://fonts.googleapis.com/css2?family=Hind+Siliguri:wght@300;400;500;600;700&family=Inter:wght@300;400;500;600;700;800&family=Outfit:wght@400;500;600;700;800;900&display=swap"
-        rel="stylesheet">
-
-    <!-- FontAwesome Icons -->
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&family=Outfit:wght@400;500;600;700;800;900&display=swap" rel="stylesheet">
     <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
-
-    <!-- Core Stylesheet -->
-    <link rel="stylesheet" href="styles.css?v=1.5">
+    <link rel="stylesheet" href="styles.css?v=2.0">
+    <link rel="stylesheet" href="portfolio.css?v=2.0">
 </head>
 
 <body>
 
-    <!-- Fixed Top Glowing Scroll Progress Indicator Bar -->
     <div id="scrollProgressBar" class="scroll-progress-bar"></div>
-
-    <!-- Interactive Particle Canvas Background -->
     <canvas id="bgCanvas"></canvas>
-
-    <!-- Custom Glowing Mouse Cursor Ring & Follower -->
     <div class="custom-cursor" id="customCursor"></div>
     <div class="custom-cursor-follower" id="cursorFollower"></div>
-
-    <!-- Ambient Glowing Orbs Background -->
     <div class="ambient-glow glow-1"></div>
     <div class="ambient-glow glow-2"></div>
     <div class="ambient-glow glow-3"></div>
 
-    <!-- Navigation Header -->
+    <!-- Navigation Bar -->
     <header class="navbar">
         <div class="container nav-container">
-            <a href="index.html#home" class="brand-logo">
+            <a href="index.html" class="brand-logo">
                 <div class="brand-avatar-wrapper">
-                    <img src="profile.jpg" alt="Nurul Arefin Nabil Profile Image" class="brand-avatar">
-                    <span class="brand-status-dot" title="Active Educator"></span>
+                    <img src="profile.jpg" alt="Nurul Arefin Nabil" class="brand-avatar">
+                    <span class="brand-status-dot" title="Open to SDE / Android Roles"></span>
                 </div>
                 <div class="brand-info">
-                    <span class="brand-name">Arefin Nabil</span>
-                    <span class="brand-subtitle"><span class="brand-subtitle-dot"></span> <span data-i18n="brandSubtitle">ICT & CSE Educator</span></span>
+                    <span class="brand-name">Nurul Arefin Nabil</span>
+                    <span class="brand-subtitle"><span class="brand-subtitle-dot"></span> Software Engineer (Java & Android)</span>
                 </div>
             </a>
 
             <nav class="nav-menu" id="navMenu">
-                <a href="index.html#home" class="nav-link" data-i18n="navHome">হোম</a>
-                <a href="index.html#welcome-portal" class="nav-link desktop-hide" data-i18n="navAudience">ছাত্র ও অভিভাবক</a>
-                <a href="index.html#why-me" class="nav-link" data-i18n="navWhy">কেন শিখবেন?</a>
-                <a href="index.html#education" class="nav-link desktop-hide" data-i18n="navEdu">শিক্ষাগত যোগ্যতা</a>
-                <a href="index.html#tuition" class="nav-link desktop-hide" data-i18n="navTuition">টিউশন বিষয়সমূহ</a>
-                <a href="syllabus.html" class="nav-link" data-i18n="navSyllabus">ICT সিলেবাস</a>
-                <a href="projects.html" class="nav-link active" data-i18n="navProjects">প্রজেক্ট</a>
-                <a href="index.html#testimonials" class="nav-link" data-i18n="navReviews">মতামত ও রেজাল্ট</a>
-                <a href="index.html#contact" class="nav-link" data-i18n="navContact">যোগাযোগ</a>
+                <a href="index.html" class="nav-link">Home</a>
+                <a href="projects.html" class="nav-link active">Projects</a>
+                <a href="grant.html" class="nav-link">ICT Grant</a>
+                <a href="experience.html" class="nav-link">Experience & Credentials</a>
+                <a href="index.html#ventures" class="nav-link">Side Ventures</a>
+                <a href="index.html#contact" class="nav-link">Contact</a>
 
-                <!-- Mobile Menu Download CV Card -->
-                <a href="CV_Nurul_Arefin_Nabil_ICT_teacher.pdf" download="CV_Nurul_Arefin_Nabil_ICT_Lecturer.pdf" target="_blank"
-                    class="mobile-cv-card-btn" data-i18n="navDownloadCv">
-                    <i class="fa-solid fa-file-arrow-down"></i> সিভি ডাউনলোড (PDF)
+                <a href="#" data-cv-link class="mobile-cv-card-btn">
+                    <i class="fa-solid fa-file-lines"></i> View CV (Google Doc)
                 </a>
 
-                <!-- Mobile Menu Quick Settings Bar -->
                 <div class="mobile-nav-settings">
-                    <button class="lang-toggle-btn lang-toggle-action" title="Language Switcher (BN / EN)">
-                        <i class="fa-solid fa-language"></i> <span class="langText">EN</span>
-                    </button>
-                    <button class="theme-toggle-btn theme-toggle-action" title="থিম পরিবর্তন করুন">
+                    <button class="theme-toggle-btn theme-toggle-action" title="Toggle Theme">
                         <i class="fa-solid fa-sun"></i>
                     </button>
                 </div>
-
-                <a href="index.html#tuition-apply" class="btn btn-accent open-tuition-modal mobile-menu-whatsapp"
-                    data-i18n="navTalkBtn">
-                    <i class="fa-solid fa-gift"></i> ফ্রি ডেমো বুক করুন
-                </a>
             </nav>
 
             <div class="nav-actions">
-                <!-- Compact CV Download Button -->
-                <a href="CV_Nurul_Arefin_Nabil_ICT_teacher.pdf" download="CV_Nurul_Arefin_Nabil_ICT_Lecturer.pdf" target="_blank"
-                    class="nav-cv-btn" title="Download Official CV (PDF)" data-i18n="navCvShort">
-                    <i class="fa-solid fa-file-arrow-down"></i> <span>CV</span>
+                <a href="#" data-cv-link class="nav-cv-btn" title="View Official CV (Google Doc)">
+                    <i class="fa-solid fa-file-lines"></i> <span>CV</span>
                 </a>
-
-                <!-- Integrated Language & Theme Utility Capsule -->
                 <div class="nav-util-cluster">
-                    <button class="lang-toggle-btn lang-toggle-action" title="Language Switcher (BN / EN)" aria-label="Toggle Language">
-                        <span class="langText">EN</span>
-                    </button>
-                    <button class="theme-toggle-btn theme-toggle-action" title="থিম পরিবর্তন করুন" aria-label="Toggle Theme">
+                    <button class="theme-toggle-btn theme-toggle-action" title="Toggle Theme" aria-label="Toggle Theme">
                         <i class="fa-solid fa-sun"></i>
                     </button>
                 </div>
-
-                <!-- Primary CTA Button -->
-                <a href="index.html#tuition-apply" class="btn btn-accent open-tuition-modal nav-cta-btn" data-i18n="navTalkBtn">
-                    <i class="fa-solid fa-gift"></i> <span>ফ্রি ডেমো</span>
+                <a href="index.html#contact" class="btn btn-primary nav-cta-btn">
+                    <i class="fa-solid fa-paper-plane"></i> <span>Hire / Contact</span>
                 </a>
-
-                <!-- Mobile Toggle Button -->
                 <button class="mobile-toggle" id="mobileToggle" aria-label="Toggle Menu">
                     <i class="fa-solid fa-bars"></i>
                 </button>
@@ -123,236 +84,193 @@
         </div>
     </header>
 
-    <!-- Mobile Drawer Backdrop Overlay -->
     <div class="nav-backdrop" id="navBackdrop"></div>
 
-    <!-- Page Header Banner -->
-    <section class="section page-banner">
+    <!-- Page Banner -->
+    <section class="section page-banner" style="padding-top: 7.5rem; padding-bottom: 2rem;">
         <div class="container text-center">
-            <div class="section-tag" style="margin: 0 auto 1rem auto;" data-i18n="projTag">Software & Mobile App
-                Showcase</div>
-            <h1 class="section-title page-title" data-i18n="projTitle">
-                লাইভ অ্যাপস ও <span class="text-gradient">প্রজেক্ট পোর্টফোলিও</span>
-            </h1>
-            <p class="section-subtitle" style="max-width: 720px; margin: 0 auto;" data-i18n="projSub">
-                গুগল প্লে-স্টোরে প্রকাশিত লাইভ অ্যান্ড্রয়েড অ্যাপ্লিকেশন, আপকামিং সফটওয়্যার ও ওপেন সোর্স গিটহাব সোর্স
-                কোড।
+            <div class="section-tag" style="margin: 0 auto 0.85rem;">Engineering Portfolio</div>
+            <h1 class="section-title page-title">Production Apps & <span class="text-gradient">Software Projects</span></h1>
+            <p class="section-subtitle" style="max-width: 720px; margin: 0 auto;">
+                Live Google Play Store applications, grant-winning solo builds, native Java Android systems, and open-source repositories.
             </p>
         </div>
     </section>
 
-    <!-- Section 1: Featured Google Play Store App -->
-    <section class="section" style="padding-top: 1rem; padding-bottom: 4rem;">
+    <!-- Interactive Filter + Projects Grid -->
+    <section class="section" style="padding-top: 1rem;">
         <div class="container">
-            <div class="section-header" style="margin-bottom: 2rem; text-align: left;">
-                <span class="section-tag" style="background: rgba(16, 185, 129, 0.15); color: var(--accent);"
-                    data-i18n="pLiveTag">Live Mobile App</span>
-                <h2 style="font-size: 2rem;" data-i18n="pLiveTitle">📱 গুগল প্লে-স্টোরে লাইভ অ্যাপস</h2>
+            <div class="project-filter-bar">
+                <button class="filter-pill-btn active" data-filter="all">All Projects</button>
+                <button class="filter-pill-btn" data-filter="playstore">Live on Play Store</button>
+                <button class="filter-pill-btn" data-filter="grant">Grant-Winning</button>
+                <button class="filter-pill-btn" data-filter="flutter">Flutter / Dart</button>
+                <button class="filter-pill-btn" data-filter="java">Native Android (Java)</button>
             </div>
 
-            <div class="glass-card special-card reveal-up"
-                style="padding: 2.25rem; margin-bottom: 3.5rem; border-color: var(--primary);">
-                <div class="live-app-grid">
-                    <div style="text-align: center;">
-                        <img src="applogo.png" alt="সাপ ও বন্যপ্রাণী রেসকিউ বিডি অ্যাপ লোগো"
-                            style="width: 115px; height: 115px; border-radius: 24px; object-fit: cover; box-shadow: 0 10px 28px rgba(16,185,129,0.35); border: 2px solid var(--accent);">
-                        <span
-                            style="display: inline-block; font-size: 0.75rem; font-weight: 700; background: #25D366; color: #fff; padding: 0.2rem 0.6rem; border-radius: 99px; margin-top: 0.85rem;" data-i18n="pLiveBadge">Live
-                            on Play Store</span>
-                    </div>
-
+            <div class="swe-projects-grid">
+                <!-- 1. Snake & Wildlife Rescue BD -->
+                <div class="glass-card swe-project-card" data-category="playstore grant flutter">
                     <div>
-                        <div class="skill-chip-container"
-                            style="display: flex; justify-content: space-between; align-items: flex-start; flex-wrap: wrap; gap: 0.5rem;">
-                            <h3 style="font-size: 1.7rem;" data-i18n="pSnakeAppName">সাপ ও বন্যপ্রাণী — রেসকিউ বিডি</h3>
-                            <div style="display: flex; gap: 0.5rem; flex-wrap: wrap;">
-                                <span class="skill-chip"
-                                    style="font-size: 0.75rem; padding: 0.25rem 0.6rem;">Flutter</span>
-                                <span class="skill-chip"
-                                    style="font-size: 0.75rem; padding: 0.25rem 0.6rem;">Dart</span>
-                                <span class="skill-chip" style="font-size: 0.75rem; padding: 0.25rem 0.6rem;">Vercel Web
-                                    API</span>
-                            </div>
+                        <div class="project-badge-row">
+                            <span class="status-chip grant"><i class="fa-solid fa-award"></i> BDT 5 Lakh ICT Grant</span>
+                            <span class="status-chip live"><i class="fa-brands fa-google-play"></i> Live</span>
                         </div>
-
-                        <p style="color: var(--text-muted); font-size: 0.95rem; margin: 0.75rem 0 1.25rem 0;"
-                            data-i18n="pSnakeAppDesc">
-                            বাংলাদেশ বন্যপ্রাণী ও বিষধর সাপ প্রতিরোধ, উদ্ধার কাজ পরিচালনা এবং সাধারণ মানুষের মধ্যে
-                            তাৎক্ষণিক সচেতনতা তৈরির লক্ষ্যে প্রস্তুতকৃত গুগলে প্রকাশিত অফিসিয়াল মোবাইল অ্যাপ্লিকেশন।
+                        <h3 style="font-size: 1.35rem; font-weight: 700; margin-bottom: 0.5rem;">Snake & Wildlife Rescue BD</h3>
+                        <p style="font-size: 0.92rem; color: var(--text-muted); line-height: 1.65;">
+                            Solo-designed and developed a Bangladesh-wide snakebite-prevention and wildlife-rescue coordination app with community feed, quiz, authentication, and emergency features. Backend, database, and security built independently.
                         </p>
-
-                        <div style="display: flex; gap: 1rem; flex-wrap: wrap;" class="skill-chip-container">
-                            <a href="https://play.google.com/store/apps/details?id=bd.snake.app" target="_blank"
-                                class="btn btn-accent" style="background: #01875f; border-color: #01875f;"
-                                data-i18n="pSnakePlayBtn">
-                                <i class="fa-brands fa-google-play"></i> প্লে-স্টোরে অ্যাপটি দেখুন ➔
-                            </a>
-                            <a href="https://snakeappbd.vercel.app/" target="_blank" class="btn btn-secondary"
-                                data-i18n="pSnakeWebBtn">
-                                <i class="fa-solid fa-globe"></i> অ্যাপের ওয়েবসাইট দেখুন
-                            </a>
+                        <div class="tech-pill-list">
+                            <span class="tech-pill">Flutter</span>
+                            <span class="tech-pill">Dart</span>
+                            <span class="tech-pill">Firebase</span>
+                            <span class="tech-pill">Cloudflare</span>
                         </div>
                     </div>
-                </div>
-            </div>
-
-            <!-- Section 2: Upcoming Projects -->
-            <div style="margin-bottom: 3.5rem;">
-                <div class="section-header" style="margin-bottom: 2rem; text-align: left;">
-                    <span class="section-tag" style="background: rgba(245, 158, 11, 0.15); color: var(--amber);"
-                        data-i18n="pUpTag">In Development</span>
-                    <h2 style="font-size: 2rem;" data-i18n="pUpTitle">🚀 আপকামিং প্রজেক্টসমূহ (Upcoming Projects)</h2>
-                    <p style="color: var(--text-muted); font-size: 0.95rem;" data-i18n="pUpSub">বর্তমানে যেসব উচ্চতর
-                        সফটওয়্যার ও প্রজেক্টের কাজ চলছে</p>
-                </div>
-
-                <div class="upcoming-projects-grid">
-                    <!-- Upcoming 1 -->
-                    <div class="glass-card reveal-left" style="padding: 1.75rem; border-top: 4px solid var(--primary);">
-                        <span
-                            style="font-size: 0.75rem; font-weight: 700; background: rgba(99, 102, 241, 0.15); color: var(--primary); padding: 0.2rem 0.65rem; border-radius: 99px;">Education
-                            Tech</span>
-                        <h4 style="font-size: 1.35rem; margin: 0.6rem 0 0.4rem 0;" data-i18n="pEduTechTitle">Higher
-                            Education and Admission Tracking Software</h4>
-                        <p style="font-size: 0.9rem; color: var(--text-muted);" data-i18n="pEduTechDesc">
-                            উচ্চশিক্ষা, বিশ্ববিদ্যালয় ভর্তি পরীক্ষা, এডমিশন ট্র্যাকিং ও শিক্ষার্থীদের গাইডলাইন প্রদানের
-                            জন্য একটি ডিজিটাল ইন্টেলিজেন্ট সফটওয়্যার প্ল্যাটফর্ম।
-                        </p>
-                    </div>
-
-                    <!-- Upcoming 2 -->
-                    <div class="glass-card reveal-right"
-                        style="padding: 1.75rem; border-top: 4px solid var(--secondary);">
-                        <span
-                            style="font-size: 0.75rem; font-weight: 700; background: rgba(6, 182, 212, 0.15); color: var(--secondary); padding: 0.2rem 0.65rem; border-radius: 99px;">Consumer
-                            Tech</span>
-                        <h4 style="font-size: 1.35rem; margin: 0.6rem 0 0.4rem 0;" data-i18n="pWarrantyTitle">Warranty
-                            Book Mobile Application</h4>
-                        <p style="font-size: 0.9rem; color: var(--text-muted);" data-i18n="pWarrantyDesc">
-                            প্রোডাক্ট ও যেকোনো ডিভাইসের ওয়ারেন্টি স্লিপ ট্র্যাকিং, এক্সপায়ারি নোটিফিকেশন ও ডিজিটাল
-                            কাস্টমার সাপোর্ট রেকর্ড ম্যানেজমেন্ট অ্যাপ।
-                        </p>
+                    <div class="project-actions-row">
+                        <a href="https://play.google.com/store/apps/details?id=bd.snake.app" target="_blank" rel="noopener" class="btn-sm primary">
+                            <i class="fa-brands fa-google-play"></i> Google Play
+                        </a>
+                        <a href="https://bongoacademy.com/apps/90/sap-oo-bnzpranee-reskiu-bidi" target="_blank" rel="noopener" class="btn-sm">
+                            <i class="fa-solid fa-star"></i> Bongo Academy
+                        </a>
+                        <a href="grant.html" class="btn-sm emerald">
+                            <i class="fa-solid fa-book-open"></i> Case Study
+                        </a>
+                        <button type="button" class="btn-sm" data-project-modal="snake_flutter">
+                            <i class="fa-solid fa-circle-info"></i> Specs
+                        </button>
                     </div>
                 </div>
-            </div>
 
-            <!-- Section 3: Open Source GitHub Repositories -->
-            <div>
-                <div class="section-header" style="margin-bottom: 2rem; text-align: left;">
-                    <span class="section-tag" data-i18n="pGitTag">Open Source Code Repositories</span>
-                    <h2 style="font-size: 2rem;" data-i18n="pGitTitle">💻 অন্যান্য প্রজেক্টসমূহ</h2>
+                <!-- 2. BUYNTAKE E-commerce Apps -->
+                <div class="glass-card swe-project-card" data-category="playstore flutter">
+                    <div>
+                        <div class="project-badge-row">
+                            <span class="status-chip live"><i class="fa-brands fa-google-play"></i> 2 Published Apps</span>
+                        </div>
+                        <h3 style="font-size: 1.35rem; font-weight: 700; margin-bottom: 0.5rem;">BUYNTAKE E-Commerce Apps</h3>
+                        <p style="font-size: 0.92rem; color: var(--text-muted); line-height: 1.65;">
+                            Two published apps on Google Play (initial release live; second phase in development): one dedicated for shops/distributors and one for customers, covering ordering, product catalogue, and account management.
+                        </p>
+                        <div class="tech-pill-list">
+                            <span class="tech-pill">Flutter</span>
+                            <span class="tech-pill">Dart</span>
+                            <span class="tech-pill">REST APIs</span>
+                            <span class="tech-pill">Multi-App</span>
+                        </div>
+                    </div>
+                    <div class="project-actions-row">
+                        <a href="https://play.google.com/store/apps/details?id=com.buyntake.app" target="_blank" rel="noopener" class="btn-sm primary">
+                            <i class="fa-brands fa-google-play"></i> Customer App
+                        </a>
+                        <a href="https://play.google.com/store/apps/details?id=com.buyntake.business" target="_blank" rel="noopener" class="btn-sm">
+                            <i class="fa-solid fa-store"></i> Business App
+                        </a>
+                        <button type="button" class="btn-sm" data-project-modal="buyntake">
+                            <i class="fa-solid fa-circle-info"></i> Specs
+                        </button>
+                    </div>
                 </div>
 
-                <div class="projects-grid" id="projectsGrid">
-                    <!-- Javascript will dynamically render repos here -->
+                <!-- 3. Snakes of Bangladesh (Java) -->
+                <div class="glass-card swe-project-card" data-category="java">
+                    <div>
+                        <div class="project-badge-row">
+                            <span class="status-chip java"><i class="fa-brands fa-java"></i> Native Android (Java)</span>
+                        </div>
+                        <h3 style="font-size: 1.35rem; font-weight: 700; margin-bottom: 0.5rem;">Snakes of Bangladesh</h3>
+                        <p style="font-size: 0.92rem; color: var(--text-muted); line-height: 1.65;">
+                            Native Android app built with Java and originally published on Google Play (currently unlisted; superseded by the Flutter rebuild above): snake identification, rescuer and hospital directory for Bangladesh.
+                        </p>
+                        <div class="tech-pill-list">
+                            <span class="tech-pill">Java</span>
+                            <span class="tech-pill">Android SDK</span>
+                            <span class="tech-pill">XML</span>
+                            <span class="tech-pill">OOP</span>
+                        </div>
+                    </div>
+                    <div class="project-actions-row">
+                        <a href="https://github.com/arefin-nabil/Snakes-of-Bangladesh" target="_blank" rel="noopener" class="btn-sm primary">
+                            <i class="fa-brands fa-github"></i> GitHub Source
+                        </a>
+                        <button type="button" class="btn-sm" data-project-modal="snake_java">
+                            <i class="fa-solid fa-circle-info"></i> Specs
+                        </button>
+                    </div>
+                </div>
+
+                <!-- 4. Jhijhi Lab Client Systems -->
+                <div class="glass-card swe-project-card" data-category="flutter java">
+                    <div>
+                        <div class="project-badge-row">
+                            <span class="status-chip live"><i class="fa-solid fa-building"></i> Jhijhi Lab</span>
+                        </div>
+                        <h3 style="font-size: 1.35rem; font-weight: 700; margin-bottom: 0.5rem;">Jhijhi Lab Client Solutions</h3>
+                        <p style="font-size: 0.92rem; color: var(--text-muted); line-height: 1.65;">
+                            End-to-end client mobile and web applications delivered at Jhijhi Lab (trade-licensed IT firm), covering requirements gathering, full-stack build, Google Play publishing, and ongoing support.
+                        </p>
+                        <div class="tech-pill-list">
+                            <span class="tech-pill">Android (Java)</span>
+                            <span class="tech-pill">Flutter</span>
+                            <span class="tech-pill">Firebase</span>
+                            <span class="tech-pill">Supabase</span>
+                        </div>
+                    </div>
+                    <div class="project-actions-row">
+                        <a href="https://www.jhijhilab.com/" target="_blank" rel="noopener" class="btn-sm primary">
+                            <i class="fa-solid fa-globe"></i> jhijhilab.com
+                        </a>
+                        <button type="button" class="btn-sm" data-project-modal="jhijhilab">
+                            <i class="fa-solid fa-circle-info"></i> Specs
+                        </button>
+                    </div>
                 </div>
             </div>
         </div>
     </section>
 
-    <!-- Multi-Column Premium Footer -->
-    <footer class="footer reveal-up">
+    <!-- GitHub Open Source Repositories -->
+    <section class="section" style="padding-top: 2rem; padding-bottom: 4.5rem;">
         <div class="container">
-            <div class="footer-grid"
-                style="display: grid; grid-template-columns: repeat(auto-fit, minmax(240px, 1fr)); gap: 2.5rem; margin-bottom: 3rem;">
-                <!-- Column 1: Brand Info -->
-                <div>
-                    <div style="display: flex; align-items: center; gap: 0.75rem; margin-bottom: 1rem;">
-                        <img src="profile.jpg" alt="Arefin Nabil"
-                            style="width: 44px; height: 44px; border-radius: 50%; object-fit: cover; border: 2px solid var(--primary);">
-                        <div>
-                            <h3 style="font-size: 1.15rem; margin: 0; color: var(--text-main);">Arefin Nabil</h3>
-                            <span style="font-size: 0.8rem; color: var(--accent);">B.Sc in CSE & ICT Educator</span>
-                        </div>
-                    </div>
-                    <p style="font-size: 0.875rem; color: var(--text-muted); line-height: 1.6;" data-i18n="footerDesc">
-                        বরমী, মাওনা ও শ্রীপুরে ৯ম-১০ম ও একাদশ-দ্বাদশ (HSC) শিক্ষার্থীদের জন্য প্র্যাকটিক্যাল কোডিং ও
-                        ১০০% বোর্ড পরীক্ষার স্পেশাল প্রস্তুতি।
-                    </p>
-                </div>
-
-                <!-- Column 2: Quick Links -->
-                <div>
-                    <h4
-                        style="font-size: 1rem; color: var(--text-main); margin-bottom: 1.1rem; border-bottom: 2px solid var(--primary); display: inline-block; padding-bottom: 0.25rem;" data-i18n="footerCol2">
-                        কুইক লিংকস</h4>
-                    <ul class="footer-links-list"
-                        style="list-style: none; display: flex; flex-direction: column; gap: 0.5rem; font-size: 0.875rem;">
-                        <li><a href="index.html#home" style="color: var(--text-muted); text-decoration: none;" data-i18n="fLinkHome">➔ হোম
-                                পেজ</a></li>
-                        <li><a href="index.html#why-me" style="color: var(--text-muted); text-decoration: none;" data-i18n="fLinkWhy">➔ কেন
-                                শিখবেন?</a></li>
-                        <li><a href="index.html#education" style="color: var(--text-muted); text-decoration: none;" data-i18n="fLinkEdu">➔
-                                শিক্ষাগত যোগ্যতা</a></li>
-                        <li><a href="index.html#tuition" style="color: var(--text-muted); text-decoration: none;" data-i18n="fLinkTuition">➔
-                                টিউশন বিষয়সমূহ</a></li>
-                        <li><a href="syllabus.html" style="color: var(--text-muted); text-decoration: none;" data-i18n="fLinkSyllabus">➔ ICT
-                                সিলেবাস হাব</a></li>
-                        <li><a href="projects.html" style="color: var(--text-muted); text-decoration: none;" data-i18n="fLinkProjects">➔ লাইভ
-                                প্রজেক্টস</a></li>
-                        <li><a href="index.html#testimonials" style="color: var(--text-muted); text-decoration: none;" data-i18n="fLinkReviews">➔ মতামত ও রেজাল্ট</a></li>
-                    </ul>
-                </div>
-
-                <!-- Column 3: Contact Summary -->
-                <div>
-                    <h4
-                        style="font-size: 1rem; color: var(--text-main); margin-bottom: 1.1rem; border-bottom: 2px solid var(--accent); display: inline-block; padding-bottom: 0.25rem;" data-i18n="footerCol3">
-                        সরাসরি যোগাযোগ</h4>
-                    <ul
-                        style="list-style: none; display: flex; flex-direction: column; gap: 0.65rem; font-size: 0.875rem; color: var(--text-muted);">
-                        <li><i class="fa-brands fa-whatsapp" style="color: #25D366; margin-right: 6px;"></i> +880
-                            1881-196146</li>
-                        <li><i class="fa-solid fa-envelope" style="color: var(--primary); margin-right: 6px;"></i>
-                            nurularefinnabil@gmail.com</li>
-                        <li><i class="fa-solid fa-location-dot" style="color: var(--amber); margin-right: 6px;"></i>
-                            <span data-i18n="footerLocation">বরমী, শ্রীপুর, গাজীপুর</span></li>
-                        <li><i class="fa-solid fa-globe" style="color: var(--secondary); margin-right: 6px;"></i>
-                            areefin.me</li>
-                    </ul>
-                </div>
+            <div class="section-header text-center">
+                <div class="section-tag" style="margin: 0 auto 0.85rem;">Open Source & DSA</div>
+                <h2 class="section-title">GitHub <span class="text-gradient">Repositories</span></h2>
+                <p class="section-subtitle">Data Structures, Algorithms, and full-stack software repositories.</p>
             </div>
+            <div id="projectsGrid" class="projects-grid"></div>
+        </div>
+    </section>
 
-            <!-- Bottom Copyright Bar -->
-            <div
-                style="border-top: 1px solid var(--border-color); padding-top: 1.5rem; text-align: center; font-size: 0.85rem; color: var(--text-muted);">
-                <p>© 2026 <strong>Nurul Arefin Nabil</strong> | B.Sc in CSE & ICT Educator | <i class="fa-solid fa-eye"
-                        style="color: var(--secondary); margin-left: 5px;"></i> <span
-                        class="visitor-count-number">--</span> <span data-i18n="visitorLabelFooter">মোট ওয়েবসাইট ভিজিটর</span></p>
+    <footer class="footer">
+        <div class="container" style="display: flex; flex-wrap: wrap; justify-content: space-between; align-items: center; gap: 1rem; padding: 1.75rem 0;">
+            <p style="margin: 0; font-size: 0.9rem;">&copy; 2026 Nurul Arefin Nabil. All rights reserved.</p>
+            <div style="display: flex; gap: 1.25rem; font-size: 0.9rem;">
+                <a href="index.html">Home</a>
+                <a href="grant.html">ICT Grant</a>
+                <a href="experience.html">Experience</a>
+                <a href="tuition.html">ICT Tuition</a>
             </div>
         </div>
     </footer>
 
-    <!-- ==========================================================================
-         Apply for Tuition Pop-up Modal
-         ========================================================================== -->
-    <div class="modal-overlay" id="tuitionModal">
-        <div class="modal-container">
-            <button class="modal-close-btn" id="modalCloseBtn">
+    <!-- Project Detail Modal -->
+    <div id="projectModalOverlay" class="project-modal-overlay">
+        <div class="glass-card project-modal-box">
+            <button type="button" id="projectModalClose" class="modal-close-x" aria-label="Close modal">
                 <i class="fa-solid fa-xmark"></i>
             </button>
-
-            <div class="modal-header">
-                <h2 class="modal-title" data-i18n="modalTitle">আইসিটি ও একাডেমিক আবেদন</h2>
-                <p class="modal-subtitle" data-i18n="modalSubtitle">সহজেই আপনার বা আপনার সন্তানের টিউশন আবেদন জমা দিন</p>
-            </div>
-
-            <p style="text-align: center; color: var(--text-muted); font-size: 0.95rem; margin-bottom: 1.5rem;" data-i18n="modalDesc">
-                আবেদন জমা দিলে সরাসরি <strong>হোয়াটসঅ্যাপ চ্যাটে</strong> আবেদনের বিবরণ সহ ওপেন হয়ে যাবে।
-            </p>
-
-            <div style="text-align: center;">
-                <a href="index.html#tuition-apply" class="btn btn-accent btn-lg btn-whatsapp"
-                    style="background: #25D366; border-color: #25D366;"
-                    onclick="document.getElementById('tuitionModal').classList.remove('active');" data-i18n="modalBtn">
-                    <i class="fa-brands fa-whatsapp"></i> ফরমে যান এবং কথা বলুন
-                </a>
-            </div>
+            <span id="pmBadge" class="status-chip live" style="margin-bottom: 0.75rem;"></span>
+            <h3 id="pmTitle" style="font-size: 1.5rem; font-weight: 800; margin-bottom: 0.4rem;"></h3>
+            <p id="pmStack" style="font-size: 0.85rem; color: var(--secondary); font-weight: 600; margin-bottom: 1rem;"></p>
+            <p id="pmSummary" style="font-size: 0.95rem; color: var(--text-muted); line-height: 1.65; margin-bottom: 1.15rem;"></p>
+            <ul id="pmHighlights" class="grant-highlights-list"></ul>
+            <div id="pmLinks" style="display: flex; flex-wrap: wrap; gap: 0.75rem; margin-top: 1.25rem;"></div>
         </div>
     </div>
 
-    <!-- Scripts -->
-    <script src="app.js?v=1.8"></script>
+    <script src="app.js?v=2.0"></script>
+    <script src="portfolio.js?v=2.0"></script>
 </body>
 
 </html>
