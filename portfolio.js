@@ -12,7 +12,8 @@ document.addEventListener('DOMContentLoaded', () => {
     initProjectModal();
     initCopyButtons();
     initCvButtons();
-    initSweTypewriter();
+    initFlagshipScreenSwitcher();
+    initScreenshotLightbox();
 });
 
 function showToast(message) {
@@ -206,41 +207,61 @@ function initCvButtons() {
     });
 }
 
-function initSweTypewriter() {
-    const el = document.getElementById('sweTypewriter');
-    if (!el) return;
+function initFlagshipScreenSwitcher() {
+    const mainImg = document.getElementById('flagshipPhoneImg');
+    const btns = document.querySelectorAll('.screen-pill-btn[data-shot]');
+    if (!mainImg || !btns.length) return;
 
-    const roles = [
-        "Software Development Engineer (Java)",
-        "Native Android & Flutter App Developer",
-        "BDT 5 Lakh ICT Innovation Fund Grantee",
-        "Founder & Software Executive @ Jhijhi Lab"
-    ];
+    btns.forEach(btn => {
+        btn.addEventListener('click', () => {
+            btns.forEach(b => b.classList.remove('active'));
+            btn.classList.add('active');
+            mainImg.src = btn.getAttribute('data-shot');
+            mainImg.alt = btn.getAttribute('data-caption') || 'App Screenshot';
+            mainImg.setAttribute('data-lightbox', btn.getAttribute('data-shot'));
+            mainImg.setAttribute('data-caption', btn.getAttribute('data-caption') || '');
+        });
+    });
+}
 
-    let roleIdx = 0;
-    let charIdx = 0;
-    let isDeleting = false;
+function initScreenshotLightbox() {
+    const triggers = document.querySelectorAll('[data-lightbox]');
+    if (!triggers.length) return;
 
-    function tick() {
-        const current = roles[roleIdx % roles.length];
-        if (isDeleting) {
-            el.textContent = current.substring(0, charIdx - 1);
-            charIdx--;
-        } else {
-            el.textContent = current.substring(0, charIdx + 1);
-            charIdx++;
-        }
-
-        let delay = isDeleting ? 35 : 70;
-        if (!isDeleting && charIdx === current.length) {
-            delay = 2000;
-            isDeleting = true;
-        } else if (isDeleting && charIdx === 0) {
-            isDeleting = false;
-            roleIdx++;
-            delay = 350;
-        }
-        setTimeout(tick, delay);
+    let lb = document.getElementById('shotLightbox');
+    if (!lb) {
+        lb = document.createElement('div');
+        lb.id = 'shotLightbox';
+        lb.className = 'shot-lightbox';
+        lb.innerHTML = `
+            <button type="button" class="modal-close-x" id="shotLbClose" aria-label="Close image preview" style="top: 1.5rem; right: 1.5rem;">
+                <i class="fa-solid fa-xmark"></i>
+            </button>
+            <img id="shotLbImg" src="" alt="Screenshot Preview">
+            <div id="shotLbCaption" class="shot-lightbox-caption"></div>
+        `;
+        document.body.appendChild(lb);
     }
-    tick();
+
+    const lbImg = document.getElementById('shotLbImg');
+    const lbCap = document.getElementById('shotLbCaption');
+    const lbClose = document.getElementById('shotLbClose');
+
+    triggers.forEach(el => {
+        el.addEventListener('click', () => {
+            const src = el.getAttribute('data-lightbox') || el.getAttribute('src');
+            const cap = el.getAttribute('data-caption') || el.getAttribute('alt') || '';
+            lbImg.src = src;
+            lbCap.textContent = cap;
+            lb.classList.add('active');
+        });
+    });
+
+    if (lbClose) lbClose.addEventListener('click', () => lb.classList.remove('active'));
+    lb.addEventListener('click', (e) => {
+        if (e.target === lb) lb.classList.remove('active');
+    });
+    document.addEventListener('keydown', (e) => {
+        if (e.key === 'Escape') lb.classList.remove('active');
+    });
 }
