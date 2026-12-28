@@ -46,77 +46,51 @@
     <div class="ambient-glow glow-2"></div>
     <div class="ambient-glow glow-3"></div>
 
-    <!-- Navigation Header -->
+    <!-- Unified Navigation Bar -->
     <header class="navbar">
         <div class="container nav-container">
-            <a href="index.html#home" class="brand-logo">
+            <a href="index.html" class="brand-logo">
                 <div class="brand-avatar-wrapper">
-                    <img src="profile.jpg" alt="Nurul Arefin Nabil Profile Image" class="brand-avatar">
-                    <span class="brand-status-dot" title="Active Educator"></span>
+                    <img src="profile.jpg" alt="Nurul Arefin Nabil" class="brand-avatar">
+                    <span class="brand-status-dot" title="Android (Java) & Flutter Developer"></span>
                 </div>
                 <div class="brand-info">
-                    <span class="brand-name">Arefin Nabil</span>
-                    <span class="brand-subtitle"><span class="brand-subtitle-dot"></span> <span data-i18n="brandSubtitle">ICT & CSE Educator</span></span>
+                    <span class="brand-name">Nurul Arefin Nabil</span>
+                    <span class="brand-subtitle"><span class="brand-subtitle-dot"></span> Android (Java) & Flutter Developer</span>
                 </div>
             </a>
 
             <nav class="nav-menu" id="navMenu">
-                <a href="index.html" class="nav-link">Portfolio Home</a>
-                <a href="tuition.html#home" class="nav-link" data-i18n="navHome">টিউশন হোম</a>
-                <a href="tuition.html#welcome-portal" class="nav-link desktop-hide" data-i18n="navAudience">ছাত্র ও অভিভাবক</a>
-                <a href="tuition.html#why-me" class="nav-link" data-i18n="navWhy">কেন শিখবেন?</a>
-                <a href="tuition.html#education" class="nav-link desktop-hide" data-i18n="navEdu">শিক্ষাগত যোগ্যতা</a>
-                <a href="tuition.html#tuition" class="nav-link desktop-hide" data-i18n="navTuition">টিউশন বিষয়সমূহ</a>
-                <a href="syllabus.html" class="nav-link active" data-i18n="navSyllabus">ICT সিলেবাস</a>
-                <a href="projects.html" class="nav-link" data-i18n="navProjects">প্রজেক্ট</a>
-                <a href="tuition.html#testimonials" class="nav-link" data-i18n="navReviews">মতামত ও রেজাল্ট</a>
-                <a href="tuition.html#contact" class="nav-link" data-i18n="navContact">যোগাযোগ</a>
+                <a href="index.html" class="nav-link">Home</a>
+                <a href="projects.html" class="nav-link">Projects</a>
+                <a href="grant.html" class="nav-link">ICT Grant</a>
+                <a href="experience.html" class="nav-link">Experience & Credentials</a>
+                <a href="tuition.html" class="nav-link">ICT Tuition</a>
+                <a href="syllabus.html" class="nav-link active">ICT Syllabus</a>
 
-                <!-- Mobile Menu Download CV Card -->
-                <a href="CV_Nurul_Arefin_Nabil_ICT_teacher.pdf" download="CV_Nurul_Arefin_Nabil_ICT_Lecturer.pdf" target="_blank"
-                    class="mobile-cv-card-btn" data-i18n="navDownloadCv">
-                    <i class="fa-solid fa-file-arrow-down"></i> সিভি ডাউনলোড (PDF)
+                <a href="#" data-cv-link class="mobile-cv-card-btn">
+                    <i class="fa-solid fa-file-lines"></i> View CV (Google Doc)
                 </a>
 
-                <!-- Mobile Menu Quick Settings Bar -->
                 <div class="mobile-nav-settings">
-                    <button class="lang-toggle-btn lang-toggle-action" title="Language Switcher (BN / EN)">
-                        <i class="fa-solid fa-language"></i> <span class="langText">EN</span>
-                    </button>
-                    <button class="theme-toggle-btn theme-toggle-action" title="থিম পরিবর্তন করুন">
+                    <button class="theme-toggle-btn theme-toggle-action" title="Toggle Theme">
                         <i class="fa-solid fa-sun"></i>
                     </button>
                 </div>
-
-                <a href="tuition.html#tuition-apply" class="btn btn-accent open-tuition-modal mobile-menu-whatsapp"
-                    data-i18n="navTalkBtn">
-                    <i class="fa-solid fa-gift"></i> ফ্রি ডেমো বুক করুন
-                </a>
             </nav>
 
             <div class="nav-actions">
-                <!-- Compact CV Download Button -->
-                <a href="CV_Nurul_Arefin_Nabil_ICT_teacher.pdf" download="CV_Nurul_Arefin_Nabil_ICT_Lecturer.pdf" target="_blank"
-                    class="nav-cv-btn" title="Download Official CV (PDF)" data-i18n="navCvShort">
-                    <i class="fa-solid fa-file-arrow-down"></i> <span>CV</span>
+                <a href="#" data-cv-link class="nav-cv-btn" title="View Official CV (Google Doc)">
+                    <i class="fa-solid fa-file-lines"></i> <span>CV</span>
                 </a>
-
-                <!-- Integrated Language & Theme Utility Capsule -->
                 <div class="nav-util-cluster">
-                    <button class="lang-toggle-btn lang-toggle-action" title="Language Switcher (BN / EN)" aria-label="Toggle Language">
-                        <span class="langText">EN</span>
-                    </button>
-                    <button class="theme-toggle-btn theme-toggle-action" title="থিম পরিবর্তন করুন" aria-label="Toggle Theme">
+                    <button class="theme-toggle-btn theme-toggle-action" title="Toggle Theme" aria-label="Toggle Theme">
                         <i class="fa-solid fa-sun"></i>
                     </button>
                 </div>
-
-                <!-- Primary CTA Button -->
-                <a href="tuition.html#tuition-apply" class="btn btn-accent open-tuition-modal nav-cta-btn" data-i18n="navTalkBtn">
-                    <i class="fa-solid fa-gift"></i> <span>ফ্রি ডেমো</span>
+                <a href="index.html#contact" class="btn btn-primary nav-cta-btn">
+                    <i class="fa-solid fa-paper-plane"></i> <span>Hire / Contact</span>
                 </a>
-
-                <!-- Mobile Toggle Button -->
                 <button class="mobile-toggle" id="mobileToggle" aria-label="Toggle Menu">
                     <i class="fa-solid fa-bars"></i>
                 </button>
