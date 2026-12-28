@@ -92,6 +92,7 @@ function initProjectModal() {
             ],
             links: [
                 { label: "Google Play Store", url: "https://play.google.com/store/apps/details?id=bd.snake.app", primary: true },
+                { label: "Live Website (snakerescuebd.com)", url: "http://snakerescuebd.com/", primary: false },
                 { label: "Bongo Academy Showcase", url: "https://bongoacademy.com/apps/90/sap-oo-bnzpranee-reskiu-bidi", primary: false },
                 { label: "Grant Case Study", url: "grant.html", primary: false }
             ]

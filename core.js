@@ -8,8 +8,27 @@ document.addEventListener('DOMContentLoaded', () => {
     initTheme();
     initScrollProgressBar();
     initBackgroundParticles();
+    initScrollReveal();
     initGitHubProjects();
 });
+
+function initScrollReveal() {
+    const reveals = document.querySelectorAll('.reveal-up, .reveal-left, .reveal-right, .reveal-grid');
+    if (!reveals.length) return;
+    if (!('IntersectionObserver' in window) || window.matchMedia('(prefers-reduced-motion: reduce)').matches) {
+        reveals.forEach(el => el.classList.add('revealed'));
+        return;
+    }
+    const observer = new IntersectionObserver((entries) => {
+        entries.forEach(entry => {
+            if (entry.isIntersecting) {
+                entry.target.classList.add('revealed');
+                observer.unobserve(entry.target);
+            }
+        });
+    }, { threshold: 0.08 });
+    reveals.forEach(el => observer.observe(el));
+}
 
 function initNavbar() {
     const navbar = document.querySelector('.navbar');

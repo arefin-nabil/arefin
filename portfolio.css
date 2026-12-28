@@ -6,8 +6,9 @@
 
 /* Hero SWE Enhancements */
 .swe-hero {
-    padding-top: 7.5rem;
-    padding-bottom: 4.5rem;
+    min-height: auto !important;
+    padding-top: 7.25rem !important;
+    padding-bottom: 2.5rem !important;
 }
 
 .grant-pill-banner {
