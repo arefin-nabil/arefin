@@ -103,6 +103,7 @@
             <div class="project-filter-bar">
                 <button class="filter-pill-btn active" data-filter="all">All Projects</button>
                 <button class="filter-pill-btn" data-filter="playstore">Live on Play Store</button>
+                <button class="filter-pill-btn" data-filter="web">Web Projects</button>
                 <button class="filter-pill-btn" data-filter="grant">Grant-Winning</button>
                 <button class="filter-pill-btn" data-filter="flutter">Flutter / Dart</button>
                 <button class="filter-pill-btn" data-filter="java">Native Android (Java)</button>
@@ -113,7 +114,7 @@
                 <div class="glass-card swe-project-card" data-category="playstore grant flutter">
                     <div>
                         <div class="app-identity-row">
-                            <img src="applogo.png" alt="Snake & Wildlife Rescue BD App Logo" class="app-icon-img">
+                            <img src="assets/logos/snake-rescue-bd.png" alt="Snake & Wildlife Rescue BD App Logo" class="app-icon-img">
                             <div>
                                 <div style="display: flex; flex-wrap: wrap; gap: 0.4rem; margin-bottom: 0.25rem;">
                                     <span class="status-chip grant"><i class="fa-solid fa-award"></i> BDT 5 Lakh Grant</span>
@@ -156,7 +157,10 @@
                 <div class="glass-card swe-project-card" data-category="playstore flutter">
                     <div>
                         <div class="app-identity-row">
-                            <div class="app-icon-badge buyntake-app"><i class="fa-solid fa-bag-shopping"></i></div>
+                            <div class="dual-app-logos">
+                                <img src="assets/logos/buyntake.png" alt="BUYNTAKE Customer App Logo" class="app-icon-img light-bg">
+                                <img src="assets/logos/buyntake-business.png" alt="BUYNTAKE Business App Logo" class="app-icon-img light-bg">
+                            </div>
                             <div>
                                 <span class="status-chip live" style="margin-bottom: 0.25rem;"><i class="fa-brands fa-google-play"></i> 2 Published Apps</span>
                                 <h3 style="font-size: 1.28rem; font-weight: 700; margin: 0;">BUYNTAKE E-Commerce Apps</h3>
@@ -190,7 +194,7 @@
                 <div class="glass-card swe-project-card" data-category="java">
                     <div>
                         <div class="app-identity-row">
-                            <div class="app-icon-badge java-app"><i class="fa-brands fa-java"></i></div>
+                            <img src="assets/logos/snakes-of-bd.png" alt="Snakes of Bangladesh Java App Logo" class="app-icon-img light-bg">
                             <div>
                                 <span class="status-chip java" style="margin-bottom: 0.25rem;"><i class="fa-brands fa-android"></i> Native Android (Java)</span>
                                 <h3 style="font-size: 1.28rem; font-weight: 700; margin: 0;">Snakes of Bangladesh</h3>
@@ -217,8 +221,39 @@
                     </div>
                 </div>
 
-                <!-- 4. Jhijhi Lab Client Systems -->
-                <div class="glass-card swe-project-card" data-category="flutter java">
+                <!-- 4. Snake & Wildlife Rescue BD Web Platform -->
+                <div class="glass-card swe-project-card" data-category="web grant">
+                    <div>
+                        <div class="app-identity-row">
+                            <img src="assets/logos/snake-rescue-bd.png" alt="Snake & Wildlife Rescue BD Web Logo" class="app-icon-img">
+                            <div>
+                                <span class="status-chip live" style="margin-bottom: 0.25rem;"><i class="fa-solid fa-globe"></i> Live Web Platform</span>
+                                <h3 style="font-size: 1.28rem; font-weight: 700; margin: 0;">Snake Rescue BD — Web Portal</h3>
+                                <span class="app-pkg-id">snakerescuebd.com</span>
+                            </div>
+                        </div>
+                        <p style="font-size: 0.92rem; color: var(--text-muted); line-height: 1.65;">
+                            Companion web platform for the Snake & Wildlife Rescue BD initiative, providing public access to snakebite emergency awareness, rescuer directories, and species information across Bangladesh.
+                        </p>
+                        <div class="tech-pill-list">
+                            <span class="tech-pill">Web Platform</span>
+                            <span class="tech-pill">JavaScript</span>
+                            <span class="tech-pill">Cloudflare</span>
+                            <span class="tech-pill">Firebase</span>
+                        </div>
+                    </div>
+                    <div class="project-actions-row">
+                        <a href="http://snakerescuebd.com/" target="_blank" rel="noopener" class="btn-sm primary">
+                            <i class="fa-solid fa-globe"></i> Visit Website
+                        </a>
+                        <a href="grant.html" class="btn-sm emerald">
+                            <i class="fa-solid fa-award"></i> Grant Story
+                        </a>
+                    </div>
+                </div>
+
+                <!-- 5. Jhijhi Lab Client Systems -->
+                <div class="glass-card swe-project-card" data-category="flutter java web">
                     <div>
                         <div class="app-identity-row">
                             <div class="app-icon-badge jhijhi-app"><i class="fa-solid fa-layer-group"></i></div>

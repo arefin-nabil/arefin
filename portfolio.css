@@ -643,6 +643,24 @@
     flex-shrink: 0;
 }
 
+.app-icon-img.light-bg {
+    background: #ffffff;
+    padding: 4px;
+    object-fit: contain;
+    border-color: var(--border-color);
+}
+
+.dual-app-logos {
+    display: flex;
+    align-items: center;
+    flex-shrink: 0;
+}
+
+.dual-app-logos .app-icon-img:nth-child(2) {
+    margin-left: -14px;
+    border: 2px solid var(--bg-dark);
+}
+
 .app-icon-badge {
     width: 60px;
     height: 60px;
