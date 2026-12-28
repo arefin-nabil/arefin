@@ -119,7 +119,7 @@ function initProjectModal() {
             highlights: [
                 "Customer App (com.buyntake.app): Product catalogue browsing, cart & order placement, account management.",
                 "Business App (com.buyntake.business): Shop & distributor order fulfillment, inventory and catalog operations.",
-                "Initial production release live on Google Play; second phase currently in active development."
+                "Both apps are published on Google Play (initial release live; feature updates in progress prior to full market launch)."
             ],
             links: [
                 { label: "Customer App (Play Store)", url: "https://play.google.com/store/apps/details?id=com.buyntake.app", primary: true },
