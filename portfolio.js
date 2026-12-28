@@ -3,8 +3,8 @@
  * Handles Skill Tabs, Project Filters, Case-Study Modals, Clipboard Copy & CV Link Notice
  */
 
-// Update this constant when you have your Google Doc CV URL ready
-const CV_GOOGLE_DOC_URL = "";
+// Official Google Drive CV URL
+const CV_GOOGLE_DOC_URL = "https://drive.google.com/file/d/1vNKy-H6Sn3ZdoEoi2VPbS88ybfql5JG2/view";
 
 document.addEventListener('DOMContentLoaded', () => {
     initSkillTabs();
